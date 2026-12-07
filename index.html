@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>星云 AI 商店 · ChatGPT Plus / Gemini Pro 稳定供应</title>
+  <meta name="description" content="ChatGPT Plus 国内直连号池月卡、Codex Plus 官网独享成品号（已接码）、Gemini Pro 3 个月高权重老邮箱成品号，支持支付宝扫码付款，极速发货。" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --card-muted: #f1f3f6;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #1677ff;
+      --primary-hover: #0958d9;
+      --primary-fg: #ffffff;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.18);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --card: #171a21;
+        --card-muted: #1f242e;
+        --border: #2a303c;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --primary: #3b82f6;
+        --primary-hover: #2563eb;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --success-bg: rgba(34, 197, 94, 0.12);
+        --warn: #f59e0b;
+        --danger: #ef4444;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .nav { display: flex; align-items: center; gap: 6px; }
+    .nav-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 150ms, color 150ms;
+    }
+    .nav-btn:hover { color: var(--text); background: var(--card-muted); }
+    .nav-btn.active { background: var(--card-muted); color: var(--text); font-weight: 600; }
+    .badge-count {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main */
+    main { flex: 1; padding: 20px 0 40px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Notice */
+    .notice {
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .notice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .notice-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag-solid {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .notice-list strong { color: var(--text); }
+    .copy-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 6px;
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      transition: border-color 150ms;
+    }
+    .copy-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Layout Grid */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .sidebar {
+      padding: 12px;
+      position: sticky;
+      top: 76px;
+    }
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 10px;
+    }
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cat-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+      transition: background 150ms;
+    }
+    .cat-btn:hover { background: var(--card-muted); }
+    .cat-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+    .sidebar-box {
+      margin-top: 14px;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sidebar-box .row {
+      display: flex;
+      justify-content: space-between;
+    }
+    .text-success { color: var(--success); font-weight: 600; }
+
+    /* Mobile categories */
+    .mobile-cats {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .mobile-cat-pill {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      white-space: nowrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .mobile-cat-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    /* Product Row */
+    .table-head {
+      display: grid;
+      grid-template-columns: 1fr 90px 70px 100px;
+      gap: 12px;
+      padding: 6px 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .table-head .right { text-align: right; }
+
+    .product-list { display: flex; flex-direction: column; gap: 10px; }
+    .product-item {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 90px 70px 100px;
+      gap: 12px;
+      align-items: center;
+      transition: border-color 150ms, transform 150ms;
+    }
+    .product-item:hover { border-color: var(--primary); }
+    .product-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+      line-height: 1.45;
+      margin-bottom: 8px;
+      display: block;
+      width: 100%;
+    }
+    .product-title:hover { color: var(--primary); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      background: var(--card-muted);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .tag.accent {
+      color: var(--primary);
+      border-color: rgba(22, 119, 255, 0.35);
+      background: rgba(22, 119, 255, 0.06);
+    }
+    .price-cell {
+      text-align: right;
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .stock-cell {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--success);
+      font-variant-numeric: tabular-nums;
+    }
+    .action-cell { display: flex; justify-content: flex-end; }
+    .btn-primary {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 150ms;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+    .btn-full { width: 100%; height: 44px; font-size: 14px; border-radius: 10px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 2;
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 700; }
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .close-btn:hover { background: var(--card-muted); color: var(--text); }
+    .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+
+    .detail-box {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .input {
+      width: 100%;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--primary); }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+    }
+    .qty-ctrl button { width: 34px; height: 34px; font-size: 16px; }
+    .qty-ctrl span { width: 38px; text-align: center; font-weight: 600; }
+
+    .pay-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .qr-img {
+      width: 240px;
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: var(--shadow);
+    }
+    .amount-big {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .step-box {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .step-box strong { color: var(--text); }
+
+    /* Orders view */
+    .hidden { display: none !important; }
+    .order-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .order-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    @media (max-width: 820px) {
+      .shop-grid { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mobile-cats { display: flex; }
+      .brand-sub { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .table-head { display: none; }
+      .product-item {
+        grid-template-columns: 1fr auto;
+        row-gap: 12px;
+      }
+      .product-info { grid-column: 1 / -1; }
+      .price-cell { text-align: left; }
+      .stock-cell { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <button id="brand-btn" class="brand" type="button">
+        <span class="brand-mark">AI</span>
+        <div>
+          <div class="brand-title">星云 AI 商店</div>
+          <div class="brand-sub">ChatGPT Plus / Gemini Pro 稳定供应</div>
+        </div>
+      </button>
+
+      <nav class="nav">
+        <button id="nav-shop" class="nav-btn active" type="button">购物大厅</button>
+        <button id="nav-orders" class="nav-btn" type="button">
+          <span>我的订单</span>
+          <span id="order-badge" class="badge-count hidden">0</span>
+        </button>
+        <button id="nav-notice" class="nav-btn" type="button">购前公告</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SHOP VIEW -->
+    <div id="view-shop">
+      <section class="card notice">
+        <div class="notice-head">
+          <div class="notice-title-wrap">
+            <span class="tag-solid">站点公告</span>
+            <strong>支付宝扫码下单 · 携带订单号与截图联系客服极速发货</strong>
+          </div>
+          <button id="open-notice-btn" class="btn-secondary" type="button" style="height:30px;font-size:12px;">完整须知</button>
+        </div>
+        <ul class="notice-list">
+          <li>• <strong>Gemini Pro 3 个月成品号</strong>（¥90）：高权重老邮箱手搓，<strong>质保 24 小时内首登</strong>，请稳定使用 1–2 天后再改密/绑定 2FA。</li>
+          <li>• <strong>Codex Plus 成品号</strong>（¥105）与 <strong>ChatGPT Plus 号池月卡</strong>（¥39.9）：均<strong>质保 30 天</strong>，下单前请仔细阅读商品详情与地区 IP 要求。</li>
+          <li>• 售后 / 发货客服（点击一键复制）：QQ <button type="button" class="copy-chip" data-copy="1652442192" data-label="QQ">1652442192</button> · 微信 <button type="button" class="copy-chip" data-copy="zz11734890" data-label="微信">zz11734890</button></li>
+        </ul>
+      </section>
+
+      <div id="mobile-cats" class="mobile-cats"></div>
+
+      <div class="shop-grid">
+        <aside class="card sidebar">
+          <div class="sidebar-title">商品分类</div>
+          <div id="desktop-cats" class="cat-list"></div>
+          <div class="sidebar-box">
+            <strong style="color:var(--text);">批量采购阶梯价</strong>
+            <div class="row"><span>满 3 件</span><span class="text-success">95 折</span></div>
+            <div class="row"><span>满 5 件</span><span class="text-success">90 折</span></div>
+            <div class="row"><span>满 10 件</span><span class="text-success">85 折</span></div>
+          </div>
+        </aside>
+
+        <section>
+          <div class="card toolbar">
+            <input id="search-input" class="search-input" type="search" placeholder="搜索商品（ChatGPT 号池、Codex Plus、Gemini Pro）..." />
+            <span id="product-count" style="font-size:12px;color:var(--muted);">共 3 件商品</span>
+          </div>
+
+          <div class="table-head">
+            <div>商品名称与保障</div>
+            <div class="right">单价</div>
+            <div class="right">库存</div>
+            <div class="right">操作</div>
+          </div>
+
+          <div id="product-list" class="product-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ORDERS VIEW -->
+    <div id="view-orders" class="hidden" style="max-width:740px;margin:0 auto;">
+      <div class="card" style="padding:18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h1 style="font-size:18px;font-weight:700;">本机下单记录</h1>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">付款后点击「复制订单信息」，连同支付宝付款截图发给客服 QQ 1652442192 或微信 zz11734890 即可极速发货。</p>
+        </div>
+        <button id="back-shop-btn" class="btn-secondary" type="button">返回购物</button>
+      </div>
+      <div id="orders-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 星云 AI 商店 · 专注稳定 AI 账号服务</div>
+      <div>客服 QQ：1652442192 · 客服微信：zz11734890</div>
+    </div>
+  </footer>
+
+  <!-- BUY MODAL -->
+  <div id="buy-modal" class="modal-backdrop">
+    <div id="buy-modal-content" class="modal"></div>
+  </div>
+
+  <!-- NOTICE MODAL -->
+  <div id="notice-modal" class="modal-backdrop">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-head">
+        <h2>购前必看公告</h2>
+        <button id="close-notice-btn" class="close-btn" type="button">×</button>
+      </div>
+      <div class="modal-body" style="font-size:13px;color:var(--muted);">
+        <div class="detail-box">
+          <div><strong style="color:var(--text);">1. 付款与发货流程：</strong>选择商品并填写联系方式 → 使用支付宝扫描收款码支付准确金额（备注订单号）→ 截图发给客服 QQ <button type="button" class="copy-chip" data-copy="1652442192" data-label="QQ">1652442192</button> 或微信 <button type="button" class="copy-chip" data-copy="zz11734890" data-label="微信">zz11734890</button> 核验发货。</div>
+          <div><strong style="color:var(--text);">2. Codex Plus 成品号注意事项：</strong>禁止使用香港、新加坡、台湾高风险地区节点，建议固定美国 IP；收货后请在「设置 → 账户安全与登录」自行改密。</div>
+          <div><strong style="color:var(--text);">3. 质保说明：</strong>GPT 号池与 Codex Plus 成品号质保 30 天；Gemini Pro 3 个月成品号仅质保 24 小时内首登。</div>
+        </div>
+        <button id="ok-notice-btn" class="btn-primary btn-full" type="button">我已知晓</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-root"></div>
+
+  <script>
+    const CATEGORIES = [
+      { id: 'all', label: '全部商品' },
+      { id: 'chatgpt', label: 'ChatGPT' },
+      { id: 'gemini', label: 'Gemini' }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'gpt-pool-30d',
+        title: '号池站 ChatGPT Plus 国内直连 · 月会员兑换码【质保 30 天】',
+        category: 'chatgpt',
+        price: 39.9,
+        stock: 64,
+        badges: ['推荐', '国内直连', '质保30天'],
+        warranty: '质保 30 天（周期内异常免费售后补发）',
+        formatHint: '✅ 发货格式：【月会员兑换码 + 国内直连登录入口 + 使用教程】',
+        details: [
+          '国内网络直连访问，无需配置代理，手机电脑浏览器均可直接使用',
+          '内置稳定 Plus 号池，支持对话、联网搜索、文件解析与图片生成',
+          '独立对话记录隔离，不与他人混用历史记录',
+          '付款后联系客服核验秒发兑换码与使用指引'
+        ]
+      },
+      {
+        id: 'codex-plus-30d',
+        title: 'Codex Plus / ChatGPT Plus 成品号（已接码）· 官网独享月会员【质保 30 天】',
+        category: 'chatgpt',
+        price: 105,
+        stock: 28,
+        badges: ['推荐', '已接码', '质保30天'],
+        warranty: '质保 30 天订阅（7 天内非自身原因掉订阅/封号免费换号，后期按比例退款）',
+        formatHint: '✅ 发货格式：【账号+密码+2fa密钥】',
+        details: [
+          '✅ 登录教程 第一步：在官网输入账号密码登录',
+          '✅ 登录教程 第二步：在 https://2fa.cn/ 网站上复制 2fa 密钥获取一次性验证码即可',
+          '【注意事项 1】质保 30 天订阅，禁止多人共享账号；一个星期内非客户自身行为引起的掉订阅以及封号免费换账号，后期按比例退款',
+          '【注意事项 2】违规使用反向代理、破甲、违反 OpenAI 平台相关使用规定引起的封号不予售后',
+          '【注意事项 3】禁止使用香港、新加坡、台湾高风险封号地区，建议固定使用美国 IP；若执意使用高风险地区网络引起封号不在质保范围内',
+          '【注意事项 4】收货后请自行修改密码，修改密码在「设置 → 账户安全与登录」里面'
+        ]
+      },
+      {
+        id: 'gemini-pro-3m',
+        title: 'Gemini Pro 3 个月成品号 · 高权重老邮箱手搓【质保首登】',
+        category: 'gemini',
+        price: 90,
+        stock: 35,
+        badges: ['推荐', '3个月会员', '质保首登'],
+        warranty: '质保 24 小时内首登（登录正常即完成交付，不包反代用途）',
+        formatHint: '✅ 发货格式：【谷歌老邮箱+密码+辅助邮箱+2fa密钥】',
+        details: [
+          '高权重老邮箱手工开通 Gemini Pro 3 个月会员，稳定抗风控',
+          '支持 Gemini Pro 最新代际模型、超长上下文与 Deep Research',
+          '请稳定使用 1–2 天后再更改密码、绑定 2FA 与辅助资料以增强安全性防止被盗',
+          '仅质保 24 小时内首登，下单前请仔细阅读商品说明，售后请带订单号和截图联系客服'
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'xingyun_ai_live_orders_v1';
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    const state = {
+      view: 'shop',
+      category: 'all',
+      search: '',
+      orders: loadOrders(),
+      buy: null // { productId, qty, contact, step: 'form'|'pay', order }
+    };
+
+    function saveOrders() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.orders)); } catch {}
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function fmtPrice(v) {
+      return Number.isInteger(v) ? `¥${v}` : `¥${v.toFixed(2).replace(/\.00$/, '')}`;
+    }
+
+    function getDiscountRate(qty) {
+      if (qty >= 10) return { rate: 0.85, label: '满 10 件 85 折' };
+      if (qty >= 5) return { rate: 0.90, label: '满 5 件 90 折' };
+      if (qty >= 3) return { rate: 0.95, label: '满 3 件 95 折' };
+      return { rate: 1, label: '' };
+    }
+
+    function calcPrice(product, qty) {
+      const sub = Number((product.price * qty).toFixed(2));
+      const disc = getDiscountRate(qty);
+      const total = Number((sub * disc.rate).toFixed(2));
+      return { sub, total, disc, saved: Number((sub - total).toFixed(2)) };
+    }
+
+    function genOrderId() {
+      const d = new Date();
+      const p = (n) => String(n).padStart(2, '0');
+      const r = Math.floor(1000 + Math.random() * 9000);
+      return `XY${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}${p(d.getHours())}${p(d.getMinutes())}${r}`;
+    }
+
+    function showToast(msg) {
+      const root = document.getElementById('toast-root');
+      root.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { root.innerHTML = ''; }, 2400);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch {}
+      ta.remove();
+      showToast(msg);
+    }
+
+    function formatOrderSummary(o) {
+      return `【星云AI商店下单】订单号：${o.orderId} | 商品：${o.title} × ${o.qty} | 应付：${fmtPrice(o.total)} | 联系方式：${o.contact}（已支付宝扫码付款，请核验发货）`;
+    }
+
+    function render() {
+      // Nav
+      document.getElementById('nav-shop').classList.toggle('active', state.view === 'shop');
+      document.getElementById('nav-orders').classList.toggle('active', state.view === 'orders');
+      document.getElementById('view-shop').classList.toggle('hidden', state.view !== 'shop');
+      document.getElementById('view-orders').classList.toggle('hidden', state.view !== 'orders');
+
+      const badge = document.getElementById('order-badge');
+      badge.textContent = state.orders.length;
+      badge.classList.toggle('hidden', state.orders.length === 0);
+
+      // Categories
+      const countOf = (id) => id === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.category === id).length;
+      document.getElementById('desktop-cats').innerHTML = CATEGORIES.map(c => `
+        <button type="button" class="cat-btn ${state.category === c.id ? 'active' : ''}" data-cat="${c.id}">
+          <span>${c.label}</span>
+          <span style="font-size:12px;opacity:0.8;">${countOf(c.id)}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('mobile-cats').innerHTML = CATEGORIES.map(c => `
+        <button type="button" class="mobile-cat-pill ${state.category === c.id ? 'active' : ''}" data-cat="${c.id}">
+          ${c.label} (${countOf(c.id)})
+        </button>
+      `).join('');
+
+      // Products
+      const q = state.search.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const mc = state.category === 'all' || p.category === state.category;
+        const ms = !q || p.title.toLowerCase().includes(q) || p.badges.some(b => b.toLowerCase().includes(q));
+        return mc && ms;
+      });
+
+      document.getElementById('product-count').textContent = `共 ${filtered.length} 件商品`;
+      document.getElementById('product-list').innerHTML = filtered.map(p => `
+        <article class="card product-item">
+          <div class="product-info">
+            <button type="button" class="product-title" data-open-buy="${p.id}">${esc(p.title)}</button>
+            <div class="tags">
+              <span class="tag">支付宝扫码</span>
+              ${p.badges.map((b, i) => `<span class="tag ${i === 0 ? 'accent' : ''}">${esc(b)}</span>`).join('')}
+            </div>
+          </div>
+          <div class="price-cell">${fmtPrice(p.price)}</div>
+          <div class="stock-cell">${p.stock}</div>
+          <div class="action-cell">
+            <button type="button" class="btn-primary" data-open-buy="${p.id}">立即购买</button>
+          </div>
+        </article>
+      `).join('');
+
+      renderBuyModal();
+      if (state.view === 'orders') renderOrders();
+    }
+
+    function renderBuyModal() {
+      const backdrop = document.getElementById('buy-modal');
+      const box = document.getElementById('buy-modal-content');
+      if (!state.buy) {
+        backdrop.classList.remove('open');
+        return;
+      }
+
+      backdrop.classList.add('open');
+      const b = state.buy;
+      const p = PRODUCTS.find(x => x.id === b.productId);
+
+      if (b.step === 'form') {
+        const pr = calcPrice(p, b.qty);
+        box.innerHTML = `
+          <div class="modal-head">
+            <h2>商品详情与下单</h2>
+            <button id="close-buy-btn" class="close-btn" type="button">×</button>
+          </div>
+          <div class="modal-body">
+            <div class="detail-box">
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
+                <strong style="font-size:15px;">${esc(p.title)}</strong>
+                <span style="font-size:18px;font-weight:700;color:var(--primary);white-space:nowrap;">${fmtPrice(p.price)}</span>
+              </div>
+              <div style="font-size:12px;color:var(--muted);">质保说明：${esc(p.warranty)}</div>
+              <div style="font-size:12.5px;font-weight:600;color:var(--text);">${esc(p.formatHint)}</div>
+              <div class="detail-list">
+                ${p.details.map(d => `<div>${esc(d)}</div>`).join('')}
+              </div>
+            </div>
+
+            <div class="qty-row">
+              <div>
+                <div style="font-size:13px;font-weight:600;">购买数量</div>
+                <div style="font-size:12px;color:var(--muted);">满 3 件 95 折 · 满 5 件 90 折 · 满 10 件 85 折</div>
+              </div>
+              <div class="qty-ctrl">
+                <button type="button" data-qty="-1">−</button>
+                <span>${b.qty}</span>
+                <button type="button" data-qty="1">+</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="buy-contact">您的联系方式（QQ / 微信 / 邮箱，方便客服核验发货）*</label>
+              <input id="buy-contact" class="input" type="text" value="${esc(b.contact)}" placeholder="请填写您的 QQ 号、微信号或邮箱" />
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+              ${pr.saved > 0 ? `<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--success);"><span>${pr.disc.label}</span><span>-${fmtPrice(pr.saved)}</span></div>` : ''}
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-weight:600;">应付总额</span>
+                <span style="font-size:22px;font-weight:800;color:var(--primary);">${fmtPrice(pr.total)}</span>
+              </div>
+              <button id="go-pay-btn" type="button" class="btn-primary btn-full">确认下单并获取支付宝收款码（${fmtPrice(pr.total)}）</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const o = b.order;
+        box.innerHTML = `
+          <div class="modal-head">
+            <h2>支付宝扫码付款</h2>
+            <button id="close-buy-btn" class="close-btn" type="button">×</button>
+          </div>
+          <div class="modal-body">
+            <div class="pay-box">
+              <div style="font-size:12.5px;color:var(--muted);">订单号：<strong style="color:var(--text);">${o.orderId}</strong>（请备注此订单号）</div>
+              <div class="amount-big">${fmtPrice(o.total)}</div>
+              <img src="./alipay-qr.jpg" alt="支付宝收款码" class="qr-img" />
+              <div class="step-box">
+                <div><strong>第一步：</strong>打开手机「支付宝」扫描上方二维码，准确支付 <strong>${fmtPrice(o.total)}</strong>，并在转账备注中填写订单号 <strong>${o.orderId}</strong>。</div>
+                <div><strong>第二步：</strong>付款后截图，点击下方按钮复制订单信息，发送给客服 QQ <button type="button" class="copy-chip" data-copy="1652442192" data-label="QQ">1652442192</button> 或微信 <button type="button" class="copy-chip" data-copy="zz11734890" data-label="微信">zz11734890</button> 即可极速发货。</div>
+              </div>
+              <button id="copy-order-msg-btn" type="button" class="btn-primary btn-full">我已付款 · 一键复制订单信息发给客服</button>
+              <button id="view-my-orders-btn" type="button" class="btn-secondary btn-full">查看「我的订单」记录</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderOrders() {
+      const list = document.getElementById('orders-list');
+      if (state.orders.length === 0) {
+        list.innerHTML = `<div class="card" style="padding:32px;text-align:center;color:var(--muted);">暂无下单记录，去购物大厅挑选商品吧。</div>`;
+        return;
+      }
+      list.innerHTML = state.orders.map(o => `
+        <div class="card order-card">
+          <div class="order-meta">
+            <span>订单号：<strong style="color:var(--text);">${o.orderId}</strong></span>
+            <span>${o.createdAt}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:600;font-size:14.5px;">${esc(o.title)} × ${o.qty}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">联系方式：${esc(o.contact)} · 应付 ${fmtPrice(o.total)}</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-secondary" data-repay="${o.orderId}">查看收款码</button>
+              <button type="button" class="btn-primary" data-copy-order="${o.orderId}">复制发给客服</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Events
+    document.getElementById('brand-btn').onclick = () => { state.view = 'shop'; render(); };
+    document.getElementById('nav-shop').onclick = () => { state.view = 'shop'; render(); };
+    document.getElementById('nav-orders').onclick = () => { state.view = 'orders'; render(); };
+    document.getElementById('back-shop-btn').onclick = () => { state.view = 'shop'; render(); };
+
+    const openNotice = () => document.getElementById('notice-modal').classList.add('open');
+    const closeNotice = () => document.getElementById('notice-modal').classList.remove('open');
+    document.getElementById('nav-notice').onclick = openNotice;
+    document.getElementById('open-notice-btn').onclick = openNotice;
+    document.getElementById('close-notice-btn').onclick = closeNotice;
+    document.getElementById('ok-notice-btn').onclick = closeNotice;
+    document.getElementById('notice-modal').onclick = (e) => { if (e.target.id === 'notice-modal') closeNotice(); };
+
+    document.getElementById('search-input').oninput = (e) => {
+      state.search = e.target.value;
+      render();
+    };
+
+    document.addEventListener('click', (e) => {
+      const catBtn = e.target.closest('[data-cat]');
+      if (catBtn) { state.category = catBtn.dataset.cat; render(); return; }
+
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copy, `已复制客服${copyBtn.dataset.label}：${copyBtn.dataset.copy}`);
+        return;
+      }
+
+      const openBuy = e.target.closest('[data-open-buy]');
+      if (openBuy) {
+        state.buy = { productId: openBuy.dataset.openBuy, qty: 1, contact: '', step: 'form', order: null };
+        renderBuyModal();
+        return;
+      }
+
+      if (e.target.closest('#close-buy-btn') || e.target.id === 'buy-modal') {
+        state.buy = null;
+        renderBuyModal();
+        return;
+      }
+
+      const qtyBtn = e.target.closest('[data-qty]');
+      if (qtyBtn && state.buy) {
+        const input = document.getElementById('buy-contact');
+        if (input) state.buy.contact = input.value.trim();
+        state.buy.qty = Math.min(20, Math.max(1, state.buy.qty + Number(qtyBtn.dataset.qty)));
+        renderBuyModal();
+        return;
+      }
+
+      if (e.target.closest('#go-pay-btn') && state.buy) {
+        const input = document.getElementById('buy-contact');
+        const contact = input ? input.value.trim() : '';
+        if (!contact) return showToast('请填写您的 QQ / 微信或邮箱');
+        const p = PRODUCTS.find(x => x.id === state.buy.productId);
+        const pr = calcPrice(p, state.buy.qty);
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const order = {
+          orderId: genOrderId(),
+          productId: p.id,
+          title: p.title,
+          qty: state.buy.qty,
+          total: pr.total,
+          contact,
+          createdAt: `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
+        };
+        state.orders.unshift(order);
+        saveOrders();
+        state.buy.contact = contact;
+        state.buy.order = order;
+        state.buy.step = 'pay';
+        render();
+        return;
+      }
+
+      if (e.target.closest('#copy-order-msg-btn') && state.buy && state.buy.order) {
+        copyText(formatOrderSummary(state.buy.order), '已复制订单信息！请粘贴发送给客服 QQ 1652442192 或微信 zz11734890');
+        return;
+      }
+
+      if (e.target.closest('#view-my-orders-btn')) {
+        state.buy = null;
+        state.view = 'orders';
+        render();
+        return;
+      }
+
+      const copyOrderBtn = e.target.closest('[data-copy-order]');
+      if (copyOrderBtn) {
+        const o = state.orders.find(x => x.orderId === copyOrderBtn.dataset.copyOrder);
+        if (o) copyText(formatOrderSummary(o), '已复制订单信息，请发送给客服核验发货');
+        return;
+      }
+
+      const repayBtn = e.target.closest('[data-repay]');
+      if (repayBtn) {
+        const o = state.orders.find(x => x.orderId === repayBtn.dataset.repay);
+        if (o) {
+          state.buy = { productId: o.productId, qty: o.qty, contact: o.contact, step: 'pay', order: o };
+          renderBuyModal();
+        }
+        return;
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
