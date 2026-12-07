@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>星云 AI 商店 · ChatGPT Plus / Gemini Pro 稳定供应</title>
-  <meta name="description" content="ChatGPT Plus 国内直连号池月卡、Codex Plus 官网独享成品号（已接码）、Gemini Pro 3 个月高权重老邮箱成品号，支持支付宝扫码付款，极速发货。" />
+  <title>shichao</title>
+  <meta name="description" content="shichao - ChatGPT Plus 国内直连号池月卡、Codex Plus 官网独享成品号（已接码）、Gemini Pro 3 个月高权重老邮箱成品号，直接联系客服购买，极速发货。" />
   <style>
     :root {
       --bg: #f6f7f9;
@@ -501,16 +501,36 @@
       align-items: center;
       gap: 12px;
     }
-    .qr-img {
-      width: 240px;
-      max-width: 100%;
-      border-radius: 12px;
+    .contact-cards {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .contact-card {
+      padding: 14px 12px;
+      border-radius: 10px;
+      background: var(--bg);
       border: 1px solid var(--border);
-      display: block;
-      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 150ms;
+    }
+    .contact-card:hover { border-color: var(--primary); }
+    .contact-card-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .contact-card-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
     }
     .amount-big {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       color: var(--primary);
       font-variant-numeric: tabular-nums;
@@ -597,6 +617,7 @@
       .price-cell { text-align: left; }
       .stock-cell { display: none; }
       .form-grid { grid-template-columns: 1fr; }
+      .contact-cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -605,17 +626,17 @@
   <header class="header">
     <div class="container header-inner">
       <button id="brand-btn" class="brand" type="button">
-        <span class="brand-mark">AI</span>
+        <span class="brand-mark">SC</span>
         <div>
-          <div class="brand-title">星云 AI 商店</div>
+          <div class="brand-title">shichao</div>
           <div class="brand-sub">ChatGPT Plus / Gemini Pro 稳定供应</div>
         </div>
       </button>
 
       <nav class="nav">
-        <button id="nav-shop" class="nav-btn active" type="button">购物大厅</button>
+        <button id="nav-shop" class="nav-btn active" type="button">商品列表</button>
         <button id="nav-orders" class="nav-btn" type="button">
-          <span>我的订单</span>
+          <span>咨询记录</span>
           <span id="order-badge" class="badge-count hidden">0</span>
         </button>
         <button id="nav-notice" class="nav-btn" type="button">购前公告</button>
@@ -630,14 +651,14 @@
         <div class="notice-head">
           <div class="notice-title-wrap">
             <span class="tag-solid">站点公告</span>
-            <strong>支付宝扫码下单 · 携带订单号与截图联系客服极速发货</strong>
+            <strong>直接联系客服购买 · 无需线上直接付款，沟通确认后极速发货</strong>
           </div>
           <button id="open-notice-btn" class="btn-secondary" type="button" style="height:30px;font-size:12px;">完整须知</button>
         </div>
         <ul class="notice-list">
           <li>• <strong>Gemini Pro 3 个月成品号</strong>（¥90）：高权重老邮箱手搓，<strong>质保 24 小时内首登</strong>，请稳定使用 1–2 天后再改密/绑定 2FA。</li>
-          <li>• <strong>Codex Plus 成品号</strong>（¥105）与 <strong>ChatGPT Plus 号池月卡</strong>（¥39.9）：均<strong>质保 30 天</strong>，下单前请仔细阅读商品详情与地区 IP 要求。</li>
-          <li>• 售后 / 发货客服（点击一键复制）：QQ <button type="button" class="copy-chip" data-copy="1652442192" data-label="QQ">1652442192</button> · 微信 <button type="button" class="copy-chip" data-copy="zz11734890" data-label="微信">zz11734890</button></li>
+          <li>• <strong>Codex Plus 成品号</strong>（¥105）与 <strong>ChatGPT Plus 号池月卡</strong>（¥39.9）：均<strong>质保 30 天</strong>，购买前请仔细阅读商品详情与地区 IP 要求。</li>
+          <li>• 购买 / 售后客服（点击一键复制）：QQ <button type="button" class="copy-chip" data-copy="1652442192" data-label="QQ">1652442192</button> · 微信 <button type="button" class="copy-chip" data-copy="zz11734890" data-label="微信">zz11734890</button></li>
         </ul>
       </section>
 
@@ -677,10 +698,10 @@
     <div id="view-orders" class="hidden" style="max-width:740px;margin:0 auto;">
       <div class="card" style="padding:18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <h1 style="font-size:18px;font-weight:700;">本机下单记录</h1>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">付款后点击「复制订单信息」，连同支付宝付款截图发给客服 QQ 1652442192 或微信 zz11734890 即可极速发货。</p>
+          <h1 style="font-size:18px;font-weight:700;">本机购买咨询记录</h1>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">无需在此页面直接付款，点击「复制发给客服」发送给客服 QQ 1652442192 或微信 zz11734890，沟通确认后即可购买发货。</p>
         </div>
-        <button id="back-shop-btn" class="btn-secondary" type="button">返回购物</button>
+        <button id="back-shop-btn" class="btn-secondary" type="button">返回商品列表</button>
       </div>
       <div id="orders-list" style="display:flex;flex-direction:column;gap:12px;"></div>
     </div>
@@ -688,7 +709,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 星云 AI 商店 · 专注稳定 AI 账号服务</div>
+      <div>© 2026 shichao · 专注稳定 AI 账号服务</div>
       <div>客服 QQ：1652442192 · 客服微信：zz11734890</div>
     </div>
   </footer>
@@ -707,7 +728,7 @@
       </div>
       <div class="modal-body" style="font-size:13px;color:var(--muted);">
         <div class="detail-box">
-          <div><strong style="color:var(--text);">1. 付款与发货流程：</strong>选择商品并填写联系方式 → 使用支付宝扫描收款码支付准确金额（备注订单号）→ 截图发给客服 QQ <button type="button" class="copy-chip" data-copy="1652442192" data-label="QQ">1652442192</button> 或微信 <button type="button" class="copy-chip" data-copy="zz11734890" data-label="微信">zz11734890</button> 核验发货。</div>
+          <div><strong style="color:var(--text);">1. 购买与发货流程：</strong>选择心仪商品与数量 → 一键复制购买信息 → 直接联系客服 QQ <button type="button" class="copy-chip" data-copy="1652442192" data-label="QQ">1652442192</button> 或微信 <button type="button" class="copy-chip" data-copy="zz11734890" data-label="微信">zz11734890</button> 沟通确认后再交易发货，无需在网页直接付款。</div>
           <div><strong style="color:var(--text);">2. Codex Plus 成品号注意事项：</strong>禁止使用香港、新加坡、台湾高风险地区节点，建议固定美国 IP；收货后请在「设置 → 账户安全与登录」自行改密。</div>
           <div><strong style="color:var(--text);">3. 质保说明：</strong>GPT 号池与 Codex Plus 成品号质保 30 天；Gemini Pro 3 个月成品号仅质保 24 小时内首登。</div>
         </div>
@@ -739,7 +760,7 @@
           '国内网络直连访问，无需配置代理，手机电脑浏览器均可直接使用',
           '内置稳定 Plus 号池，支持对话、联网搜索、文件解析与图片生成',
           '独立对话记录隔离，不与他人混用历史记录',
-          '付款后联系客服核验秒发兑换码与使用指引'
+          '联系客服确认下单后秒发兑换码与使用指引'
         ]
       },
       {
@@ -773,12 +794,12 @@
           '高权重老邮箱手工开通 Gemini Pro 3 个月会员，稳定抗风控',
           '支持 Gemini Pro 最新代际模型、超长上下文与 Deep Research',
           '请稳定使用 1–2 天后再更改密码、绑定 2FA 与辅助资料以增强安全性防止被盗',
-          '仅质保 24 小时内首登，下单前请仔细阅读商品说明，售后请带订单号和截图联系客服'
+          '仅质保 24 小时内首登，购买前请仔细阅读商品说明，售后请联系客服处理'
         ]
       }
     ];
 
-    const STORAGE_KEY = 'xingyun_ai_live_orders_v1';
+    const STORAGE_KEY = 'shichao_consult_records_v1';
 
     function loadOrders() {
       try {
@@ -794,7 +815,7 @@
       category: 'all',
       search: '',
       orders: loadOrders(),
-      buy: null // { productId, qty, contact, step: 'form'|'pay', order }
+      buy: null // { productId, qty, contact, step: 'form'|'contact', order }
     };
 
     function saveOrders() {
@@ -827,7 +848,7 @@
       const d = new Date();
       const p = (n) => String(n).padStart(2, '0');
       const r = Math.floor(1000 + Math.random() * 9000);
-      return `XY${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}${p(d.getHours())}${p(d.getMinutes())}${r}`;
+      return `SC${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}${p(d.getHours())}${p(d.getMinutes())}${r}`;
     }
 
     function showToast(msg) {
@@ -858,7 +879,8 @@
     }
 
     function formatOrderSummary(o) {
-      return `【星云AI商店下单】订单号：${o.orderId} | 商品：${o.title} × ${o.qty} | 应付：${fmtPrice(o.total)} | 联系方式：${o.contact}（已支付宝扫码付款，请核验发货）`;
+      const contactPart = o.contact ? ` | 备注/联系方式：${o.contact}` : '';
+      return `【shichao 购买咨询】编号：${o.orderId} | 商品：${o.title} × ${o.qty} | 参考价：${fmtPrice(o.total)}${contactPart}（你好，我想购买这款商品，请问怎么下单？）`;
     }
 
     function render() {
@@ -901,14 +923,14 @@
           <div class="product-info">
             <button type="button" class="product-title" data-open-buy="${p.id}">${esc(p.title)}</button>
             <div class="tags">
-              <span class="tag">支付宝扫码</span>
+              <span class="tag">联系客服购买</span>
               ${p.badges.map((b, i) => `<span class="tag ${i === 0 ? 'accent' : ''}">${esc(b)}</span>`).join('')}
             </div>
           </div>
           <div class="price-cell">${fmtPrice(p.price)}</div>
           <div class="stock-cell">${p.stock}</div>
           <div class="action-cell">
-            <button type="button" class="btn-primary" data-open-buy="${p.id}">立即购买</button>
+            <button type="button" class="btn-primary" data-open-buy="${p.id}">联系购买</button>
           </div>
         </article>
       `).join('');
@@ -933,7 +955,7 @@
         const pr = calcPrice(p, b.qty);
         box.innerHTML = `
           <div class="modal-head">
-            <h2>商品详情与下单</h2>
+            <h2>商品详情与联系购买</h2>
             <button id="close-buy-btn" class="close-btn" type="button">×</button>
           </div>
           <div class="modal-body">
@@ -962,17 +984,17 @@
             </div>
 
             <div class="field">
-              <label for="buy-contact">您的联系方式（QQ / 微信 / 邮箱，方便客服核验发货）*</label>
-              <input id="buy-contact" class="input" type="text" value="${esc(b.contact)}" placeholder="请填写您的 QQ 号、微信号或邮箱" />
+              <label for="buy-contact">备注或您的联系方式（选填）</label>
+              <input id="buy-contact" class="input" type="text" value="${esc(b.contact)}" placeholder="选填：如您的 QQ / 微信或其他需求说明" />
             </div>
 
             <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
               ${pr.saved > 0 ? `<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--success);"><span>${pr.disc.label}</span><span>-${fmtPrice(pr.saved)}</span></div>` : ''}
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-weight:600;">应付总额</span>
+                <span style="font-weight:600;">参考总额（无需在此付款）</span>
                 <span style="font-size:22px;font-weight:800;color:var(--primary);">${fmtPrice(pr.total)}</span>
               </div>
-              <button id="go-pay-btn" type="button" class="btn-primary btn-full">确认下单并获取支付宝收款码（${fmtPrice(pr.total)}）</button>
+              <button id="go-contact-btn" type="button" class="btn-primary btn-full">联系客服购买（${fmtPrice(pr.total)}）</button>
             </div>
           </div>
         `;
@@ -980,20 +1002,36 @@
         const o = b.order;
         box.innerHTML = `
           <div class="modal-head">
-            <h2>支付宝扫码付款</h2>
+            <h2>联系客服购买</h2>
             <button id="close-buy-btn" class="close-btn" type="button">×</button>
           </div>
           <div class="modal-body">
             <div class="pay-box">
-              <div style="font-size:12.5px;color:var(--muted);">订单号：<strong style="color:var(--text);">${o.orderId}</strong>（请备注此订单号）</div>
+              <div style="font-size:12.5px;color:var(--muted);">咨询编号：<strong style="color:var(--text);">${o.orderId}</strong></div>
+              <div style="font-size:14px;font-weight:600;color:var(--text);">${esc(o.title)} × ${o.qty}</div>
               <div class="amount-big">${fmtPrice(o.total)}</div>
-              <img src="./alipay-qr.jpg" alt="支付宝收款码" class="qr-img" />
-              <div class="step-box">
-                <div><strong>第一步：</strong>打开手机「支付宝」扫描上方二维码，准确支付 <strong>${fmtPrice(o.total)}</strong>，并在转账备注中填写订单号 <strong>${o.orderId}</strong>。</div>
-                <div><strong>第二步：</strong>付款后截图，点击下方按钮复制订单信息，发送给客服 QQ <button type="button" class="copy-chip" data-copy="1652442192" data-label="QQ">1652442192</button> 或微信 <button type="button" class="copy-chip" data-copy="zz11734890" data-label="微信">zz11734890</button> 即可极速发货。</div>
+
+              <div class="contact-cards">
+                <div class="contact-card">
+                  <span class="contact-card-label">客服 QQ</span>
+                  <span class="contact-card-val">1652442192</span>
+                  <button type="button" class="btn-secondary" style="height:30px;font-size:12px;" data-copy="1652442192" data-label="QQ">复制 QQ 号</button>
+                </div>
+                <div class="contact-card">
+                  <span class="contact-card-label">客服微信</span>
+                  <span class="contact-card-val">zz11734890</span>
+                  <button type="button" class="btn-secondary" style="height:30px;font-size:12px;" data-copy="zz11734890" data-label="微信">复制微信号</button>
+                </div>
               </div>
-              <button id="copy-order-msg-btn" type="button" class="btn-primary btn-full">我已付款 · 一键复制订单信息发给客服</button>
-              <button id="view-my-orders-btn" type="button" class="btn-secondary btn-full">查看「我的订单」记录</button>
+
+              <div class="step-box">
+                <div><strong>无需在此页面直接付款：</strong>直接添加上方客服 QQ 或微信沟通购买即可。</div>
+                <div><strong>第一步：</strong>点击下方按钮一键复制本次购买意向信息。</div>
+                <div><strong>第二步：</strong>将购买信息发送给客服 QQ <button type="button" class="copy-chip" data-copy="1652442192" data-label="QQ">1652442192</button> 或微信 <button type="button" class="copy-chip" data-copy="zz11734890" data-label="微信">zz11734890</button>，确认需求后极速发货。</div>
+              </div>
+
+              <button id="copy-order-msg-btn" type="button" class="btn-primary btn-full">一键复制购买信息发给客服</button>
+              <button id="view-my-orders-btn" type="button" class="btn-secondary btn-full">查看「咨询记录」</button>
             </div>
           </div>
         `;
@@ -1003,22 +1041,22 @@
     function renderOrders() {
       const list = document.getElementById('orders-list');
       if (state.orders.length === 0) {
-        list.innerHTML = `<div class="card" style="padding:32px;text-align:center;color:var(--muted);">暂无下单记录，去购物大厅挑选商品吧。</div>`;
+        list.innerHTML = `<div class="card" style="padding:32px;text-align:center;color:var(--muted);">暂无咨询记录，去商品列表挑选心仪商品吧。</div>`;
         return;
       }
       list.innerHTML = state.orders.map(o => `
         <div class="card order-card">
           <div class="order-meta">
-            <span>订单号：<strong style="color:var(--text);">${o.orderId}</strong></span>
+            <span>咨询编号：<strong style="color:var(--text);">${o.orderId}</strong></span>
             <span>${o.createdAt}</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <div>
               <div style="font-weight:600;font-size:14.5px;">${esc(o.title)} × ${o.qty}</div>
-              <div style="font-size:12px;color:var(--muted);margin-top:3px;">联系方式：${esc(o.contact)} · 应付 ${fmtPrice(o.total)}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">${o.contact ? `备注/联系方式：${esc(o.contact)} · ` : ''}参考价 ${fmtPrice(o.total)}</div>
             </div>
             <div style="display:flex;gap:8px;">
-              <button type="button" class="btn-secondary" data-repay="${o.orderId}">查看收款码</button>
+              <button type="button" class="btn-secondary" data-recontact="${o.orderId}">查看联系方式</button>
               <button type="button" class="btn-primary" data-copy-order="${o.orderId}">复制发给客服</button>
             </div>
           </div>
@@ -1077,10 +1115,9 @@
         return;
       }
 
-      if (e.target.closest('#go-pay-btn') && state.buy) {
+      if (e.target.closest('#go-contact-btn') && state.buy) {
         const input = document.getElementById('buy-contact');
         const contact = input ? input.value.trim() : '';
-        if (!contact) return showToast('请填写您的 QQ / 微信或邮箱');
         const p = PRODUCTS.find(x => x.id === state.buy.productId);
         const pr = calcPrice(p, state.buy.qty);
         const d = new Date();
@@ -1098,13 +1135,13 @@
         saveOrders();
         state.buy.contact = contact;
         state.buy.order = order;
-        state.buy.step = 'pay';
+        state.buy.step = 'contact';
         render();
         return;
       }
 
       if (e.target.closest('#copy-order-msg-btn') && state.buy && state.buy.order) {
-        copyText(formatOrderSummary(state.buy.order), '已复制订单信息！请粘贴发送给客服 QQ 1652442192 或微信 zz11734890');
+        copyText(formatOrderSummary(state.buy.order), '已复制购买信息！请粘贴发送给客服 QQ 1652442192 或微信 zz11734890');
         return;
       }
 
@@ -1118,15 +1155,15 @@
       const copyOrderBtn = e.target.closest('[data-copy-order]');
       if (copyOrderBtn) {
         const o = state.orders.find(x => x.orderId === copyOrderBtn.dataset.copyOrder);
-        if (o) copyText(formatOrderSummary(o), '已复制订单信息，请发送给客服核验发货');
+        if (o) copyText(formatOrderSummary(o), '已复制购买信息，请发送给客服沟通下单');
         return;
       }
 
-      const repayBtn = e.target.closest('[data-repay]');
-      if (repayBtn) {
-        const o = state.orders.find(x => x.orderId === repayBtn.dataset.repay);
+      const recontactBtn = e.target.closest('[data-recontact]');
+      if (recontactBtn) {
+        const o = state.orders.find(x => x.orderId === recontactBtn.dataset.recontact);
         if (o) {
-          state.buy = { productId: o.productId, qty: o.qty, contact: o.contact, step: 'pay', order: o };
+          state.buy = { productId: o.productId, qty: o.qty, contact: o.contact, step: 'contact', order: o };
           renderBuyModal();
         }
         return;
